@@ -4,26 +4,51 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Stoneblock Chicken Planner</title>
-  <link rel="stylesheet" href="style.css">
+  <script>try{document.documentElement.dataset.theme=localStorage.getItem("sb4-theme")||"stoneblock"}catch(e){}</script>
+  <link rel="stylesheet" href="tracker.css">
+  <link rel="stylesheet" href="planner.css">
+  <script src="theme.js" defer></script>
 </head>
 <body>
   <div class="app-shell">
 
     <header class="app-header">
       <div class="brand">
-        <span class="eyebrow">Stoneblock</span>
-        <h1>Chicken Planner</h1>
+        <span class="eyebrow">Stoneblock 4</span>
+        <h1>🐔 Chicken Planner</h1>
       </div>
       <nav class="toolbar" aria-label="Actions">
+        <label class="theme-picker" title="Change theme">🎨
+          <select class="theme-select">
+            <option value="stoneblock">Stoneblock</option>
+            <option value="nether">Nether</option>
+            <option value="the-end">The End</option>
+            <option value="deep-dark">Deep Dark</option>
+            <option value="overworld">Overworld</option>
+            <option value="mesa">Mesa</option>
+          </select>
+        </label>
+        <a href="index.html" class="nav-btn">📖 Tracker</a>
+        <a href="tree.html" class="nav-btn">🌳 Chicken Tree</a>
         <button data-action="add-row" type="button">＋ Add Row</button>
         <button data-action="save" type="button">💾 Save</button>
-        <button data-action="clear-save" type="button" class="btn-danger">🗑 Clear</button>
         <button data-action="export" type="button">⬆ Export</button>
         <button data-action="import" type="button">⬇ Import</button>
+        <button data-action="clear-save" type="button" class="btn-danger">🗑 Clear</button>
         <input id="import-input" type="file" accept="application/json,.json" hidden>
         <span data-save-status class="status-pill">Ready</span>
       </nav>
     </header>
+
+    <div class="filter-bar">
+      <div class="filter-group">
+        <span class="filter-label">Plans</span>
+        <span id="planner-summary" class="summary-text">0 plans</span>
+      </div>
+      <div class="filter-group">
+        <span class="summary-text">Type a chicken name — its tier and recipe fill in from the tracker data.</span>
+      </div>
+    </div>
 
     <div class="table-panel">
       <div class="table-scroll">
@@ -31,12 +56,12 @@
           <thead>
             <tr>
               <th class="col-name sticky-left">Name</th>
-              <th class="col-tier normal-col">Tier</th>
-              <th class="col-source normal-col">Craft</th>
-              <th class="col-source normal-col">Breed</th>
-              <th class="col-recipe recipe-column">Left Chicken</th>
-              <th class="col-seed recipe-column">Seed</th>
-              <th class="col-recipe recipe-column">Right Chicken</th>
+              <th class="col-tier">Tier</th>
+              <th class="col-source">Craft</th>
+              <th class="col-source">Breed</th>
+              <th class="col-recipe">Left Chicken</th>
+              <th class="col-seed">Seed</th>
+              <th class="col-recipe">Right Chicken</th>
             </tr>
           </thead>
           <tbody id="planner-body"></tbody>
@@ -48,9 +73,9 @@
       <nav class="toolbar" aria-label="Actions">
         <button data-action="add-row" type="button">＋ Add Row</button>
         <button data-action="save" type="button">💾 Save</button>
-        <button data-action="clear-save" type="button" class="btn-danger">🗑 Clear</button>
         <button data-action="export" type="button">⬆ Export</button>
         <button data-action="import" type="button">⬇ Import</button>
+        <button data-action="clear-save" type="button" class="btn-danger">🗑 Clear</button>
         <span data-save-status class="status-pill">Ready</span>
       </nav>
     </footer>
@@ -61,21 +86,28 @@
     <tr>
       <!-- always visible -->
       <td class="col-name sticky-left">
-        <input type="text" class="text-input" data-field="name" placeholder="Chicken name…">
+        <div class="planner-name-wrap">
+          <button class="row-toggle" data-planner-action="toggle" type="button" title="Expand recipe">
+            <span class="expand-arrow">▶</span>
+          </button>
+          <input type="text" class="text-input" data-field="name" placeholder="Chicken name…" list="chicken-name-options">
+          <span class="name-hint" data-planner-action="use-suggestion" data-suggestion="" title="Use this chicken"></span>
+          <button class="row-delete btn-danger" data-planner-action="delete" type="button" title="Delete row">✕</button>
+        </div>
       </td>
 
       <!-- normal-mode cells (hidden when row is expanded) -->
       <td class="col-tier normal-col">
         <div class="tier-strip">
-          <label><input type="checkbox" data-array="tiers" data-index="0" aria-label="Tier 1">1</label>
-          <label><input type="checkbox" data-array="tiers" data-index="1" aria-label="Tier 2">2</label>
-          <label><input type="checkbox" data-array="tiers" data-index="2" aria-label="Tier 3">3</label>
-          <label><input type="checkbox" data-array="tiers" data-index="3" aria-label="Tier 4">4</label>
-          <label><input type="checkbox" data-array="tiers" data-index="4" aria-label="Tier 5">5</label>
-          <label><input type="checkbox" data-array="tiers" data-index="5" aria-label="Tier 6">6</label>
-          <label><input type="checkbox" data-array="tiers" data-index="6" aria-label="Tier 7">7</label>
-          <label><input type="checkbox" data-array="tiers" data-index="7" aria-label="Tier 8">8</label>
-          <label><input type="checkbox" data-array="tiers" data-index="8" aria-label="Tier 9">9</label>
+          <label><input type="checkbox" data-array="tiers" data-index="0" aria-label="Tier 1"><span>1</span></label>
+          <label><input type="checkbox" data-array="tiers" data-index="1" aria-label="Tier 2"><span>2</span></label>
+          <label><input type="checkbox" data-array="tiers" data-index="2" aria-label="Tier 3"><span>3</span></label>
+          <label><input type="checkbox" data-array="tiers" data-index="3" aria-label="Tier 4"><span>4</span></label>
+          <label><input type="checkbox" data-array="tiers" data-index="4" aria-label="Tier 5"><span>5</span></label>
+          <label><input type="checkbox" data-array="tiers" data-index="5" aria-label="Tier 6"><span>6</span></label>
+          <label><input type="checkbox" data-array="tiers" data-index="6" aria-label="Tier 7"><span>7</span></label>
+          <label><input type="checkbox" data-array="tiers" data-index="7" aria-label="Tier 8"><span>8</span></label>
+          <label><input type="checkbox" data-array="tiers" data-index="8" aria-label="Tier 9"><span>9</span></label>
         </div>
       </td>
       <td class="col-source normal-col">
@@ -84,9 +116,9 @@
       <td class="col-source normal-col">
         <input type="checkbox" data-field="breed" aria-label="Breed">
       </td>
-      <td class="recipe-placeholder normal-col recipe-column" colspan="3"></td>
+      <td class="recipe-placeholder recipe-column" colspan="3"></td>
 
-      <!-- expanded-mode cell (hidden when row is normal) -->
+      <!-- expanded-mode cell (shown when row is expanded) -->
       <td class="expanded-cell" colspan="6">
         <div class="expanded-inner">
 
@@ -97,25 +129,27 @@
 
           <!-- Breed section -->
           <div class="breed-section">
+            <span class="field-label">Breed recipe</span>
             <div class="breed-grid">
-              <input type="text" class="text-input" data-field="recipeLeftChicken" placeholder="Left chicken">
+              <input type="text" class="text-input" data-field="recipeLeftChicken" placeholder="Left chicken" list="chicken-name-options">
               <div class="seed-strip">
-                <label><input type="checkbox" data-array="seedTiers" data-index="0">1</label>
-                <label><input type="checkbox" data-array="seedTiers" data-index="1">2</label>
-                <label><input type="checkbox" data-array="seedTiers" data-index="2">3</label>
-                <label><input type="checkbox" data-array="seedTiers" data-index="3">4</label>
-                <label><input type="checkbox" data-array="seedTiers" data-index="4">5</label>
-                <label><input type="checkbox" data-array="seedTiers" data-index="5">6</label>
-                <label><input type="checkbox" data-array="seedTiers" data-index="6">7</label>
-                <label><input type="checkbox" data-array="seedTiers" data-index="7">8</label>
-                <label><input type="checkbox" data-array="seedTiers" data-index="8">9</label>
+                <label><input type="checkbox" data-array="seedTiers" data-index="0"><span>1</span></label>
+                <label><input type="checkbox" data-array="seedTiers" data-index="1"><span>2</span></label>
+                <label><input type="checkbox" data-array="seedTiers" data-index="2"><span>3</span></label>
+                <label><input type="checkbox" data-array="seedTiers" data-index="3"><span>4</span></label>
+                <label><input type="checkbox" data-array="seedTiers" data-index="4"><span>5</span></label>
+                <label><input type="checkbox" data-array="seedTiers" data-index="5"><span>6</span></label>
+                <label><input type="checkbox" data-array="seedTiers" data-index="6"><span>7</span></label>
+                <label><input type="checkbox" data-array="seedTiers" data-index="7"><span>8</span></label>
+                <label><input type="checkbox" data-array="seedTiers" data-index="8"><span>9</span></label>
               </div>
-              <input type="text" class="text-input" data-field="recipeRightChicken" placeholder="Right chicken">
+              <input type="text" class="text-input" data-field="recipeRightChicken" placeholder="Right chicken" list="chicken-name-options">
             </div>
           </div>
 
           <!-- Craft section -->
           <div class="craft-section">
+            <span class="field-label">Notes / craft recipe</span>
             <textarea class="notes-input" data-field="notes" rows="2" placeholder="Recipe notes…"></textarea>
           </div>
 
@@ -124,6 +158,9 @@
     </tr>
   </template>
 
-  <script src="app.js"></script>
+  <datalist id="chicken-name-options"></datalist>
+
+  <script src="chicken_data.js"></script>
+  <script src="planner.js"></script>
 </body>
 </html>
