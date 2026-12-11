@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SB4 Chicken Tree</title>
+  <script>try{document.documentElement.dataset.theme=localStorage.getItem("sb4-theme")||"stoneblock"}catch(e){}</script>
+  <link rel="stylesheet" href="tracker.css">
+  <script src="theme.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+
+    <header class="app-header">
+      <div class="brand">
+        <span class="eyebrow">Stoneblock 4</span>
+        <h1>🌳 Chicken Tree</h1>
+      </div>
+      <nav class="toolbar">
+        <label class="theme-picker" title="Change theme">🎨
+          <select class="theme-select">
+            <option value="stoneblock">Stoneblock</option>
+            <option value="nether">Nether</option>
+            <option value="the-end">The End</option>
+            <option value="deep-dark">Deep Dark</option>
+            <option value="overworld">Overworld</option>
+            <option value="mesa">Mesa</option>
+          </select>
+        </label>
+        <a href="index.html" class="nav-btn">📖 Tracker</a>
+      </nav>
+    </header>
+
+    <div class="filter-bar">
+      <div class="filter-group">
+        <input id="tree-search" type="search" class="search-input" placeholder="🔍 Search chickens…" autocomplete="off">
+      </div>
+      <div class="filter-group">
+        <span class="filter-label">Tier</span>
+        <div class="filter-btns">
+          <button class="filter-btn active" data-filter="tier:all">All</button>
+          <button class="filter-btn tier-btn" data-filter="tier:1" data-tier="1">T1</button>
+          <button class="filter-btn tier-btn" data-filter="tier:2" data-tier="2">T2</button>
+          <button class="filter-btn tier-btn" data-filter="tier:3" data-tier="3">T3</button>
+          <button class="filter-btn tier-btn" data-filter="tier:4" data-tier="4">T4</button>
+          <button class="filter-btn tier-btn" data-filter="tier:5" data-tier="5">T5</button>
+          <button class="filter-btn tier-btn" data-filter="tier:6" data-tier="6">T6</button>
+          <button class="filter-btn tier-btn" data-filter="tier:7" data-tier="7">T7</button>
+          <button class="filter-btn tier-btn" data-filter="tier:8" data-tier="8">T8</button>
+          <button class="filter-btn tier-btn" data-filter="tier:9" data-tier="9">T9</button>
+        </div>
+      </div>
+      <div class="filter-group">
+        <span class="filter-label">Type</span>
+        <div class="filter-btns">
+          <button class="filter-btn active" data-filter="type:all">All</button>
+          <button class="filter-btn" data-filter="type:breed">Breed</button>
+          <button class="filter-btn" data-filter="type:craft">Craft</button>
+        </div>
+      </div>
+      <div class="filter-group">
+        <button class="filter-btn toggle-all-btn" id="expand-all-btn" data-action="toggle-all">▶ Expand All</button>
+      </div>
+      <div class="summary-bar"><span id="tree-summary" class="summary-text"></span></div>
+    </div>
+
+    <div class="table-panel">
+      <div id="tree-list" class="tree-container"></div>
+    </div>
+
+  </div>
+  <script src="tree.js"></script>
+</body>
+</html>

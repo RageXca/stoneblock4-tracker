@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Stoneblock Chicken Planner</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+
+    <header class="app-header">
+      <div class="brand">
+        <span class="eyebrow">Stoneblock</span>
+        <h1>Chicken Planner</h1>
+      </div>
+      <nav class="toolbar" aria-label="Actions">
+        <button data-action="add-row" type="button">＋ Add Row</button>
+        <button data-action="save" type="button">💾 Save</button>
+        <button data-action="clear-save" type="button" class="btn-danger">🗑 Clear</button>
+        <button data-action="export" type="button">⬆ Export</button>
+        <button data-action="import" type="button">⬇ Import</button>
+        <input id="import-input" type="file" accept="application/json,.json" hidden>
+        <span data-save-status class="status-pill">Ready</span>
+      </nav>
+    </header>
+
+    <div class="table-panel">
+      <div class="table-scroll">
+        <table id="planner-table">
+          <thead>
+            <tr>
+              <th class="col-name sticky-left">Name</th>
+              <th class="col-tier normal-col">Tier</th>
+              <th class="col-source normal-col">Craft</th>
+              <th class="col-source normal-col">Breed</th>
+              <th class="col-recipe recipe-column">Left Chicken</th>
+              <th class="col-seed recipe-column">Seed</th>
+              <th class="col-recipe recipe-column">Right Chicken</th>
+            </tr>
+          </thead>
+          <tbody id="planner-body"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <footer class="app-footer">
+      <nav class="toolbar" aria-label="Actions">
+        <button data-action="add-row" type="button">＋ Add Row</button>
+        <button data-action="save" type="button">💾 Save</button>
+        <button data-action="clear-save" type="button" class="btn-danger">🗑 Clear</button>
+        <button data-action="export" type="button">⬆ Export</button>
+        <button data-action="import" type="button">⬇ Import</button>
+        <span data-save-status class="status-pill">Ready</span>
+      </nav>
+    </footer>
+
+  </div>
+
+  <template id="row-template">
+    <tr>
+      <!-- always visible -->
+      <td class="col-name sticky-left">
+        <input type="text" class="text-input" data-field="name" placeholder="Chicken name…">
+      </td>
+
+      <!-- normal-mode cells (hidden when row is expanded) -->
+      <td class="col-tier normal-col">
+        <div class="tier-strip">
+          <label><input type="checkbox" data-array="tiers" data-index="0" aria-label="Tier 1">1</label>
+          <label><input type="checkbox" data-array="tiers" data-index="1" aria-label="Tier 2">2</label>
+          <label><input type="checkbox" data-array="tiers" data-index="2" aria-label="Tier 3">3</label>
+          <label><input type="checkbox" data-array="tiers" data-index="3" aria-label="Tier 4">4</label>
+          <label><input type="checkbox" data-array="tiers" data-index="4" aria-label="Tier 5">5</label>
+          <label><input type="checkbox" data-array="tiers" data-index="5" aria-label="Tier 6">6</label>
+          <label><input type="checkbox" data-array="tiers" data-index="6" aria-label="Tier 7">7</label>
+          <label><input type="checkbox" data-array="tiers" data-index="7" aria-label="Tier 8">8</label>
+          <label><input type="checkbox" data-array="tiers" data-index="8" aria-label="Tier 9">9</label>
+        </div>
+      </td>
+      <td class="col-source normal-col">
+        <input type="checkbox" data-field="craftRecipe" aria-label="Craft Recipe">
+      </td>
+      <td class="col-source normal-col">
+        <input type="checkbox" data-field="breed" aria-label="Breed">
+      </td>
+      <td class="recipe-placeholder normal-col recipe-column" colspan="3"></td>
+
+      <!-- expanded-mode cell (hidden when row is normal) -->
+      <td class="expanded-cell" colspan="6">
+        <div class="expanded-inner">
+
+          <div class="mode-bar">
+            <label class="mode-pill"><input type="checkbox" data-field="craftRecipe" aria-label="Craft Recipe">Craft Recipe</label>
+            <label class="mode-pill"><input type="checkbox" data-field="breed" aria-label="Breed">Breed</label>
+          </div>
+
+          <!-- Breed section -->
+          <div class="breed-section">
+            <div class="breed-grid">
+              <input type="text" class="text-input" data-field="recipeLeftChicken" placeholder="Left chicken">
+              <div class="seed-strip">
+                <label><input type="checkbox" data-array="seedTiers" data-index="0">1</label>
+                <label><input type="checkbox" data-array="seedTiers" data-index="1">2</label>
+                <label><input type="checkbox" data-array="seedTiers" data-index="2">3</label>
+                <label><input type="checkbox" data-array="seedTiers" data-index="3">4</label>
+                <label><input type="checkbox" data-array="seedTiers" data-index="4">5</label>
+                <label><input type="checkbox" data-array="seedTiers" data-index="5">6</label>
+                <label><input type="checkbox" data-array="seedTiers" data-index="6">7</label>
+                <label><input type="checkbox" data-array="seedTiers" data-index="7">8</label>
+                <label><input type="checkbox" data-array="seedTiers" data-index="8">9</label>
+              </div>
+              <input type="text" class="text-input" data-field="recipeRightChicken" placeholder="Right chicken">
+            </div>
+          </div>
+
+          <!-- Craft section -->
+          <div class="craft-section">
+            <textarea class="notes-input" data-field="notes" rows="2" placeholder="Recipe notes…"></textarea>
+          </div>
+
+        </div>
+      </td>
+    </tr>
+  </template>
+
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SB4 Tracker</title>
+  <script>try{document.documentElement.dataset.theme=localStorage.getItem("sb4-theme")||"stoneblock"}catch(e){}</script>
+  <link rel="stylesheet" href="tracker.css">
+  <script src="theme.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+
+    <header class="app-header">
+      <div class="brand">
+        <span class="eyebrow">Stoneblock 4</span>
+        <h1>📖 Tracker</h1>
+      </div>
+      <nav class="toolbar" aria-label="Actions">
+        <label class="theme-picker" title="Change theme">🎨
+          <select class="theme-select">
+            <option value="stoneblock">Stoneblock</option>
+            <option value="nether">Nether</option>
+            <option value="the-end">The End</option>
+            <option value="deep-dark">Deep Dark</option>
+            <option value="overworld">Overworld</option>
+            <option value="mesa">Mesa</option>
+          </select>
+        </label>
+        <a href="tree.html" class="nav-btn">🌳 Chicken Tree</a>
+        <button data-action="save" type="button">💾 Save</button>
+        <button data-action="export" type="button">⬆ Export</button>
+        <button data-action="import" type="button">⬇ Import</button>
+        <button data-action="clear-save" type="button" class="btn-danger">🗑 Clear</button>
+        <input id="import-input" type="file" accept="application/json,.json" hidden>
+        <span data-save-status class="status-pill">Ready</span>
+      </nav>
+    </header>
+
+    <!-- ── Tab bar ── -->
+    <div class="tab-bar">
+      <button class="tab-btn active" data-tab="chickens">🐔 Chickens</button>
+      <button class="tab-btn" data-tab="cows">🐄 Cows</button>
+      <button class="tab-btn" data-tab="hnn">🧠 HNN</button>
+    </div>
+
+    <!-- ══ Chickens tab ══ -->
+    <div id="tab-chickens" class="tab-panel">
+      <div class="filter-bar">
+        <div class="filter-group">
+          <input id="chicken-search" type="search" class="search-input" placeholder="🔍 Search…" autocomplete="off">
+        </div>
+        <div class="filter-group">
+          <span class="filter-label">Tier</span>
+          <div class="filter-btns">
+            <button class="filter-btn active" data-tab-filter="chickens" data-filter="tier:all">All</button>
+            <button class="filter-btn tier-btn" data-tab-filter="chickens" data-filter="tier:1" data-tier="1">T1</button>
+            <button class="filter-btn tier-btn" data-tab-filter="chickens" data-filter="tier:2" data-tier="2">T2</button>
+            <button class="filter-btn tier-btn" data-tab-filter="chickens" data-filter="tier:3" data-tier="3">T3</button>
+            <button class="filter-btn tier-btn" data-tab-filter="chickens" data-filter="tier:4" data-tier="4">T4</button>
+            <button class="filter-btn tier-btn" data-tab-filter="chickens" data-filter="tier:5" data-tier="5">T5</button>
+            <button class="filter-btn tier-btn" data-tab-filter="chickens" data-filter="tier:6" data-tier="6">T6</button>
+            <button class="filter-btn tier-btn" data-tab-filter="chickens" data-filter="tier:7" data-tier="7">T7</button>
+            <button class="filter-btn tier-btn" data-tab-filter="chickens" data-filter="tier:8" data-tier="8">T8</button>
+            <button class="filter-btn tier-btn" data-tab-filter="chickens" data-filter="tier:9" data-tier="9">T9</button>
+          </div>
+        </div>
+        <div class="filter-group">
+          <span class="filter-label">Type</span>
+          <div class="filter-btns">
+            <button class="filter-btn active" data-tab-filter="chickens" data-filter="type:all">All</button>
+            <button class="filter-btn" data-tab-filter="chickens" data-filter="type:craft">Craft</button>
+            <button class="filter-btn" data-tab-filter="chickens" data-filter="type:breed">Breed</button>
+          </div>
+        </div>
+        <div class="filter-group">
+          <span class="filter-label">Show</span>
+          <div class="filter-btns">
+            <button class="filter-btn active" data-tab-filter="chickens" data-filter="show:all">All</button>
+            <button class="filter-btn" data-tab-filter="chickens" data-filter="show:owned">Owned</button>
+            <button class="filter-btn" data-tab-filter="chickens" data-filter="show:not-owned">Not Owned</button>
+          </div>
+        </div>
+        <div class="filter-group">
+          <button class="filter-btn toggle-all-btn" id="chicken-toggle-all" data-action="toggle-groups" data-for-tab="chickens">⊟ Collapse All</button>
+        </div>
+        <div class="summary-bar"><span id="chicken-summary" class="summary-text"></span></div>
+      </div>
+      <div class="table-panel">
+        <div class="table-scroll">
+          <table id="tracker-table">
+            <thead>
+              <tr>
+                <th class="col-name">Name</th>
+                <th class="col-tier">Tier</th>
+                <th class="col-type">Type</th>
+                <th class="col-check">Max Level</th>
+                <th class="col-check">Owned</th>
+                <th class="col-check">Deployed</th>
+              </tr>
+            </thead>
+            <tbody id="tracker-body"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══ Cows tab ══ -->
+    <div id="tab-cows" class="tab-panel hidden">
+      <div class="filter-bar">
+        <div class="filter-group">
+          <input id="cow-search" type="search" class="search-input" placeholder="🔍 Search…" autocomplete="off">
+        </div>
+        <div class="filter-group">
+          <span class="filter-label">Mod</span>
+          <div class="filter-btns">
+            <button class="filter-btn active" data-tab-filter="cows" data-filter="mod:all">All</button>
+            <button class="filter-btn" data-tab-filter="cows" data-filter="mod:minecraft" title="Minecraft">MC</button>
+            <button class="filter-btn" data-tab-filter="cows" data-filter="mod:mekanism" title="Mekanism">Mek</button>
+            <button class="filter-btn" data-tab-filter="cows" data-filter="mod:immersiveengineering" title="Immersive Engineering">IE</button>
+            <button class="filter-btn" data-tab-filter="cows" data-filter="mod:industrialforegoing" title="Industrial Foregoing">IF</button>
+            <button class="filter-btn" data-tab-filter="cows" data-filter="mod:oritech" title="Oritech">Ori</button>
+            <button class="filter-btn" data-tab-filter="cows" data-filter="mod:productivemetalworks" title="Prod. Metalworks">PMW</button>
+            <button class="filter-btn" data-tab-filter="cows" data-filter="mod:ftb" title="FTB">FTB</button>
+            <button class="filter-btn" data-tab-filter="cows" data-filter="mod:cognition" title="Cognition">Cog</button>
+            <button class="filter-btn" data-tab-filter="cows" data-filter="mod:occultengineering" title="Occult Engineering">OE</button>
+            <button class="filter-btn" data-tab-filter="cows" data-filter="mod:sauce" title="Ars Nouveau">Ars</button>
+          </div>
+        </div>
+        <div class="filter-group">
+          <span class="filter-label">Obtain</span>
+          <div class="filter-btns">
+            <button class="filter-btn active" data-tab-filter="cows" data-filter="obtain:all">All</button>
+            <button class="filter-btn" data-tab-filter="cows" data-filter="obtain:loot">Loot</button>
+            <button class="filter-btn" data-tab-filter="cows" data-filter="obtain:breed">Breed</button>
+            <button class="filter-btn" data-tab-filter="cows" data-filter="obtain:wand">Wand</button>
+          </div>
+        </div>
+        <div class="filter-group">
+          <span class="filter-label">Show</span>
+          <div class="filter-btns">
+            <button class="filter-btn active" data-tab-filter="cows" data-filter="show:all">All</button>
+            <button class="filter-btn" data-tab-filter="cows" data-filter="show:owned">Owned</button>
+            <button class="filter-btn" data-tab-filter="cows" data-filter="show:not-owned">Not Owned</button>
+          </div>
+        </div>
+        <div class="filter-group">
+          <button class="filter-btn toggle-all-btn" id="cow-toggle-all" data-action="toggle-groups" data-for-tab="cows">⊟ Collapse All</button>
+        </div>
+        <div class="summary-bar"><span id="cow-summary" class="summary-text"></span></div>
+      </div>
+      <div class="table-panel">
+        <div class="table-scroll">
+          <table id="cow-table">
+            <thead>
+              <tr>
+                <th class="col-name">Name</th>
+                <th class="col-mod">Mod</th>
+                <th class="col-type">Obtain</th>
+                <th class="col-check">Owned</th>
+                <th class="col-check">Deployed</th>
+              </tr>
+            </thead>
+            <tbody id="cow-body"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══ HNN tab ══ -->
+    <div id="tab-hnn" class="tab-panel hidden">
+      <div class="filter-bar">
+        <div class="filter-group">
+          <input id="hnn-search" type="search" class="search-input" placeholder="🔍 Search…" autocomplete="off">
+        </div>
+        <div class="filter-group">
+          <span class="filter-label">Show</span>
+          <div class="filter-btns">
+            <button class="filter-btn active" data-tab-filter="hnn" data-filter="show:all">All</button>
+            <button class="filter-btn" data-tab-filter="hnn" data-filter="show:owned">Owned</button>
+            <button class="filter-btn" data-tab-filter="hnn" data-filter="show:not-owned">Not Owned</button>
+          </div>
+        </div>
+        <div class="filter-group">
+          <button class="filter-btn toggle-all-btn" id="hnn-toggle-all" data-action="toggle-groups" data-for-tab="hnn">⊟ Collapse All</button>
+        </div>
+        <div class="summary-bar"><span id="hnn-summary" class="summary-text"></span></div>
+      </div>
+      <div class="table-panel">
+        <div class="table-scroll">
+          <table id="hnn-table">
+            <thead>
+              <tr>
+                <th class="col-name">Model Name</th>
+                <th class="col-check">Basic Train</th>
+                <th class="col-check">Owned</th>
+                <th class="col-check">Deployed</th>
+              </tr>
+            </thead>
+            <tbody id="hnn-body"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <footer class="app-footer">
+      <nav class="toolbar" aria-label="Actions">
+        <button data-action="save" type="button">💾 Save</button>
+        <button data-action="export" type="button">⬆ Export</button>
+        <button data-action="import" type="button">⬇ Import</button>
+        <button data-action="clear-save" type="button" class="btn-danger">🗑 Clear</button>
+        <span data-save-status class="status-pill">Ready</span>
+      </nav>
+    </footer>
+
+  </div>
+
+  <script src="tracker.js"></script>
+</body>
+</html>
